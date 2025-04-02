@@ -1,0 +1,21 @@
+import crypto from 'crypto'
+
+//function to validate correct format for indian phone number
+export const validatePhoneNo = (phoneNumber) => {
+   const phoneRegex = /^(\+91|91)?[-\s]?[6-9]\d{9}$/;
+   return phoneRegex.test(phoneNumber)
+}
+
+//generate 5 digit OTP
+export const generateFiveDigitRandomNumber = () => {
+   return Math.floor(10000 + Math.random() * 90000);
+}
+
+//function to crypt the password
+export const crpytPassword = (token) => {
+   const resetPasswordToken = crypto.createHash("sha256").update(token).digest("hex");
+   return resetPasswordToken;
+}
+
+
+
