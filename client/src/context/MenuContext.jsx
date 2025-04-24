@@ -1,25 +1,29 @@
-import React from 'react'
+import React from "react";
+import { createContext } from "@lib";
 
-const MenuContext = React.createContext();
+const MenuContext = createContext();
 
 export const MenuProvider = ({ children }) => {
+  const [menu, setMenu] = React.useState(false);
+  const [isMenuDisabled, setIsMenuDisabled] = React.useState(false);
+  const disableMenu = () => {
+    setIsMenuDisabled(true);
+  };
+  const enableMenu = () => {
+    setIsMenuDisabled(false);
+  };
 
-   const [menu, setMenu] = React.useState(false);
-   const [isMenuDisabled, setIsMenuDisabled] = React.useState(false);
+  const toggleMenu = () => {
+    setMenu((prev) => !prev);
+  };
 
-   const disableMenu = () => setIsMenuDisabled(true);
-   const enableMenu = () => setIsMenuDisabled(false);
+  return (
+    <MenuContext.Provider
+      value={{ menu, toggleMenu, isMenuDisabled, disableMenu, enableMenu }}
+    >
+      {children}
+    </MenuContext.Provider>
+  );
+};
 
-   const toggleMenu = () => {
-      setMenu((prev) => !prev);
-   };
-
-   return (
-      <MenuContext.Provider value={{ menu, toggleMenu, isMenuDisabled, disableMenu, enableMenu }}>
-         {children}
-      </MenuContext.Provider>
-   )
-}
-
-export const useMenu = () => React.useContext(MenuContext)
-
+export const useMenu = () => React.useContext(MenuContext);

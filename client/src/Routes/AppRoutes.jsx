@@ -1,33 +1,45 @@
-import { Routes, Route } from "react-router-dom";
-import Register from "../pages/Auth/Register/Register";
-import LandingPage from "../pages/Landing/LandingPage";
-import Login from "../pages/Auth/Login/Login";
-import Feed from "../pages/Feeds/Feed";
+import { Routes, Route } from "@lib";
+import {
+  Login,
+  Register,
+  ForgetPassword,
+  ResetPasswordViaEmail,
+  ResetPasswordViaPhone,
+} from "@features/auth";
+import Feed from "@features/feed/Feed";
 import PublicRoutes from "./PublicRoutes";
 import ProtectedRoutes from "./ProtectedRoutes";
-import PageNotFound from "../pages/PageNotFound";
-import ForgetPassword from "../pages/Auth/ForgetPassword/ForgetPassword";
-import ResetPasswordViaEmail from '../pages/Auth/ResetPassword/ResetPasswordViaEmail'
-import ResetPasswordViaPhone from '../pages/Auth/ResetPassword/ResetPasswordViaPhone'
+import { NonExistRoutes } from "@components";
+import Layout from "@layouts/websitelayout/Layout";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/*" element={<PageNotFound />} />
+      {/* Public Routes */}
 
       <Route element={<PublicRoutes />}>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<Layout />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Register />} />
         <Route path="/forgetPassword" element={<ForgetPassword />} />
-        <Route path="/resetPassword/phone/:phoneNumber" element={<ResetPasswordViaPhone />} />
-        <Route path="/resetPassword/email/:token" element={<ResetPasswordViaEmail />} />
-        
+
+        <Route
+          path="/resetPassword/phone/:phoneNumber"
+          element={<ResetPasswordViaPhone />}
+        />
+        <Route
+          path="/resetPassword/email/:token"
+          element={<ResetPasswordViaEmail />}
+        />
       </Route>
+      {/* Protected Routes */}
 
       <Route element={<ProtectedRoutes />}>
         <Route path="/feeds" element={<Feed />} />
       </Route>
+
+      {/* Catch All */}
+      <Route path="*" element={<NonExistRoutes />} />
     </Routes>
   );
 };
