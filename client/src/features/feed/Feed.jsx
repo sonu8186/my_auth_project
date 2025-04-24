@@ -26,7 +26,7 @@ const Feed = () => {
         <LogoutNTheme />
       </div>
 
-      <Button onClick={onClick}>Snehaaa</Button>
+      <Button onClick={onClick}>CLICK</Button>
     </div>
   );
 };
