@@ -36,6 +36,7 @@ const AppRoutes = () => {
 
       <Route element={<ProtectedRoutes />}>
         <Route path="/feeds" element={<Feed />} />
+        
       </Route>
 
       {/* Catch All */}
